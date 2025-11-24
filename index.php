@@ -20,7 +20,7 @@
                 11/24/25
             </p>
             
-    <form action="confirm.php" method="post">
+    <form action="results.php" method="post">
 
     <label for="email">Email:</label>
     <input type="email" id="email" name="email" required /><br>
