@@ -37,6 +37,24 @@
                 die("<p class='message'>Database connection failed: " . mysqli_connect_error() . "</p>");
             }
 
+            $stmt = mysqli_prepare($conn, "SELECT first_name, last_name, email FROM tbl_student WHERE email = ? LIMIT 1");
+            if ($stmt) {
+                mysqli_stmt_bind_param($stmt, 's', $email);
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_bind_result($stmt, $first_name, $last_name, $found_email);
+                if (mysqli_stmt_fetch($stmt)) {
+                    $safeFirst = htmlspecialchars($first_name, ENT_QUOTES, 'UTF-8');
+                    $safeLast = htmlspecialchars($last_name, ENT_QUOTES, 'UTF-8');
+                    $safeEmail = htmlspecialchars($found_email, ENT_QUOTES, 'UTF-8');
+                    echo '<div class="message">Student found: ' . $safeFirst . ' ' . $safeLast . ' (' . $safeEmail . ')</div>';
+                } else {
+                    echo '<div class="message">No student found with that email address.</div>';
+                }
+                mysqli_stmt_close($stmt);
+            } else {
+                echo '<div class="message">Query preparation failed.</div>';
+            }
+
             mysqli_close($conn);
 
             echo "<p><a href='index.php'>Return to search</a></p>";
