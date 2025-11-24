@@ -22,34 +22,29 @@
 
     <?php
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $email = trim($_POST["email"]);
-    $email = filter_var($email, FILTER_SANITIZE_EMAIL);
+
+            $email = trim($_POST["email"] ?? '');
+            $email = filter_var($email, FILTER_SANITIZE_EMAIL);
+
+            $db_host = "localhost";
+            $db_user = "taus_web_user";
+            $db_pass = "4T2NggjOV*SCX_s0";
+            $db_name = "taus_data";
+
+            $conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+
+            if (!$conn) {
+                die("<p class='message'>Database connection failed: " . mysqli_connect_error() . "</p>");
+            }
+
+            mysqli_close($conn);
+
+            echo "<p><a href='index.php'>Return to search</a></p>";
 
         } else {
             echo "<p class='message'>Error: Form was not submitted correctly.</p>";
+            echo "<p><a href='index.php'>Return to search</a></p>";
         }
-    ?>
-
-    <?php
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-    $email = trim($_POST["email"]);
-    $email = filter_var($email, FILTER_SANITIZE_EMAIL);
-
-    $db_host = "localhost";
-    $db_user = "taus_web_user";
-    $db_pass = "4T2NggjOV*SCX_s0";
-    $db_name = "taus_data";
-
-    $conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
-
-    if (!$conn) {
-        die("<p class='message'>Database connection failed: " . mysqli_connect_error() . "</p>");
-    }
-
-    } else {
-        echo "<p class='message'>Error: Form was not submitted correctly.</p>";
-    }
     ?>
 
     </main>
